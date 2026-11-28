@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>文字を撮るだけWi-Fi接続 | Hayato Studio</title>
+<!--
+端末振り分けページ。
+配置先: GitHub Pages の wifi リポジトリ直下に app.html として置く
+公開URL: https://hayatostudio-app.github.io/wifi/app.html
+
+
+下のスクリプト内の PLAY_URL に Play の URL を入れて再アップロードすると、
+Android から開いた人が自動で Google Play に飛ぶようになります。
+-->
+<style>
+body { margin: 0; font-family: -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; background: #FFF7E8; color: #1F2937;}
+.wrap { max-width: 480px; margin: 0 auto; padding: 48px 24px; text-align: center;}
+h1 { font-size: 24px; margin: 0 0 12px;}
+p.lead { font-size: 15px; line-height: 1.7; color: #4B5563; margin: 0 0 32px;}
+a.btn { display: block; margin: 12px auto; max-width: 320px; padding: 14px 20px; border-radius: 12px; background: #F97316; color: #fff; font-size: 16px; font-weight: 700; text-decoration: none;}
+.btn-disabled { display: block; margin: 12px auto; max-width: 320px; padding: 14px 20px; border-radius: 12px; background: #E5E7EB; color: #6B7280; font-size: 16px; font-weight: 700;}
+.note { font-size: 13px; color: #9CA3AF; margin-top: 24px;}
+</style>
+<script>
+var IOS_URL = 'https://apps.apple.com/jp/app/id6839215402';
+var PLAY_URL = ''; // Google Play公開後: 'https://play.google.com/store/apps/details?id=com.hayato.wificonnector'
+(function () {
+var ua = navigator.userAgent || '';
+var isIOS = /iPhone|iPad|iPod/.test(ua) || (ua.indexOf('Macintosh')!== -1 && 'ontouchend' in document);
+var isAndroid = /Android/.test(ua);
+if (isIOS) {
+location.replace(IOS_URL);
+} else if (isAndroid && PLAY_URL) {
+location.replace(PLAY_URL);
+}
+})();
+</script>
+</head>
+<body>
+<div class="wrap">
+<h1>文字を撮るだけWi-Fi接続</h1>
+<p class="lead">Wi-Fiの文字を撮るだけ。<br>SSIDもパスワードも、もう手打ちいらず。</p>
+<a class="btn" href="https://apps.apple.com/jp/app/id6839215402">App Store で入手（iPhone）</a>
+<span class="btn-disabled">Google Play（Android）は近日公開</span>
+<p class="note">Hayato Studio</p>
+</div>
+</body>
+</html>
