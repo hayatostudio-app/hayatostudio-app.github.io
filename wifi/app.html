@@ -5,10 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>文字を撮るだけWi-Fi接続 | Hayato Studio</title>
 <!--
-端末振り分けページ。
+端末振り分け＋接続リンクの受け口ページ。
 配置先: GitHub Pages の wifi リポジトリ直下に app.html として置く
 公開URL: https://hayatostudio-app.github.io/wifi/app.html
 
+役割は2つ:
+1. 通常アクセス: iPhone は App Store、Android は Google Play（公開後）へ振り分け
+2. 接続リンク（#w=<payload>）: 共有された Wi-Fi 情報をアプリで開く導線。
+   payload はフラグメント内のみにあり、サーバーへは送信されない。
+   アプリ未インストールの人にはストアボタンを出す。
 
 下のスクリプト内の PLAY_URL に Play の URL を入れて再アップロードすると、
 Android から開いた人が自動で Google Play に飛ぶようになります。
@@ -19,30 +24,83 @@ body { margin: 0; font-family: -apple-system, "Hiragino Sans", "Noto Sans JP", s
 h1 { font-size: 24px; margin: 0 0 12px;}
 p.lead { font-size: 15px; line-height: 1.7; color: #4B5563; margin: 0 0 32px;}
 a.btn { display: block; margin: 12px auto; max-width: 320px; padding: 14px 20px; border-radius: 12px; background: #F97316; color: #fff; font-size: 16px; font-weight: 700; text-decoration: none;}
+a.btn-sub { display: block; margin: 12px auto; max-width: 320px; padding: 14px 20px; border-radius: 12px; background: #fff; color: #F97316; border: 2px solid #F97316; font-size: 16px; font-weight: 700; text-decoration: none;}
 .btn-disabled { display: block; margin: 12px auto; max-width: 320px; padding: 14px 20px; border-radius: 12px; background: #E5E7EB; color: #6B7280; font-size: 16px; font-weight: 700;}
 .note { font-size: 13px; color: #9CA3AF; margin-top: 24px;}
+.ssid { font-size: 18px; font-weight: 700; word-break: break-all;}
+#connectBox { display: none;}
 </style>
 <script>
 var IOS_URL = 'https://apps.apple.com/jp/app/id6839215402';
 var PLAY_URL = ''; // Google Play公開後: 'https://play.google.com/store/apps/details?id=com.hayato.wificonnector'
-(function () {
-var ua = navigator.userAgent || '';
-var isIOS = /iPhone|iPad|iPod/.test(ua) || (ua.indexOf('Macintosh')!== -1 && 'ontouchend' in document);
-var isAndroid = /Android/.test(ua);
-if (isIOS) {
-location.replace(IOS_URL);
-} else if (isAndroid && PLAY_URL) {
-location.replace(PLAY_URL);
+
+function getPayload() {
+  var m = /[#?&]w=([A-Za-z0-9_-]+)/.exec(location.hash || '');
+  return m ? m[1] : null;
 }
+
+function decodeSsid(payload) {
+  try {
+    var s = payload.replace(/-/g, '+').replace(/_/g, '/');
+    while (s.length % 4) { s += '='; }
+    var bin = atob(s);
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) { bytes[i] = bin.charCodeAt(i); }
+    var obj = JSON.parse(new TextDecoder().decode(bytes));
+    return typeof obj.s === 'string' ? obj.s : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+(function () {
+  var payload = getPayload();
+  if (payload) {
+    // 接続リンクの場合: ストアへ自動で飛ばさず、アプリを開く導線を出す
+    document.addEventListener('DOMContentLoaded', function () {
+      document.getElementById('storeBox').style.display = 'none';
+      var box = document.getElementById('connectBox');
+      box.style.display = 'block';
+      var ssid = decodeSsid(payload);
+      if (ssid) {
+        document.getElementById('ssidName').textContent = '「' + ssid + '」';
+      }
+      document.getElementById('openApp').addEventListener('click', function (ev) {
+        ev.preventDefault();
+        location.href = 'wificonnect://join#w=' + payload;
+        // アプリが入っていないと何も起きないので、少し待ってストア導線を見せる
+        setTimeout(function () {
+          document.getElementById('storeBox').style.display = 'block';
+        }, 1500);
+      });
+    });
+    return;
+  }
+  var ua = navigator.userAgent || '';
+  var isIOS = /iPhone|iPad|iPod/.test(ua) || (ua.indexOf('Macintosh') !== -1 && 'ontouchend' in document);
+  var isAndroid = /Android/.test(ua);
+  if (isIOS) {
+    location.replace(IOS_URL);
+  } else if (isAndroid && PLAY_URL) {
+    location.replace(PLAY_URL);
+  }
 })();
 </script>
 </head>
 <body>
 <div class="wrap">
+<div id="connectBox">
+<h1>Wi-Fi 接続リンク</h1>
+<p class="lead"><span class="ssid" id="ssidName">共有された Wi-Fi</span> に接続します。<br>アプリが開いたら「このWi-Fiにつなぐ」を押してください。</p>
+<a class="btn" id="openApp" href="#">アプリで開いて接続する</a>
+<p class="note">アプリが開かない場合は、下のボタンから入手してください（無料）。</p>
+</div>
+<div id="storeBox">
 <h1>文字を撮るだけWi-Fi接続</h1>
 <p class="lead">Wi-Fiの文字を撮るだけ。<br>SSIDもパスワードも、もう手打ちいらず。</p>
 <a class="btn" href="https://apps.apple.com/jp/app/id6839215402">App Store で入手（iPhone）</a>
 <span class="btn-disabled">Google Play（Android）は近日公開</span>
+</div>
 <p class="note">Hayato Studio</p>
 </div>
 </body>
