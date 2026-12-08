@@ -26,21 +26,21 @@ body { margin: 0; font-family: -apple-system, "Hiragino Sans", "Noto Sans JP", s
 h1 { font-size: 24px; margin: 0 0 8px; text-align: center;}
 p.lead { font-size: 15px; line-height: 1.7; color: #4B5563; margin: 0 0 8px; text-align: center;}
 .langs { text-align: center; font-size: 13px; line-height: 2; margin: 0 0 24px;}
-.langs a { color: #F97316; text-decoration: none; margin: 0 4px;}
+.langs a { color: #0078FF; text-decoration: none; margin: 0 4px;}
 .langs strong { margin: 0 4px;}
-h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 2px solid #F97316;}
+h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 2px solid #0078FF;}
 h3 { font-size: 16px; margin: 20px 0 6px;}
 p, li { font-size: 15px; line-height: 1.8; color: #374151;}
 ol, ul { padding-left: 22px; margin: 8px 0;}
 .video-wrap { width: 100%; max-width: 320px; margin: 12px auto; aspect-ratio: 9 / 16;}
 .video-wrap iframe { width: 100%; height: 100%; border: 0; border-radius: 12px; display: block;}
-a.btn { display: block; margin: 12px auto; max-width: 320px; padding: 14px 20px; border-radius: 12px; background: #F97316; color: #fff; font-size: 16px; font-weight: 700; text-decoration: none; text-align: center;}
+a.btn { display: block; margin: 12px auto; max-width: 320px; padding: 14px 20px; border-radius: 12px; background: #0078FF; color: #fff; font-size: 16px; font-weight: 700; text-decoration: none; text-align: center;}
 .btn-disabled { display: block; margin: 12px auto; max-width: 320px; padding: 14px 20px; border-radius: 12px; background: #E5E7EB; color: #6B7280; font-size: 16px; font-weight: 700; text-align: center;}
 .makers { font-size: 14px; line-height: 2;}
 .note { font-size: 13px; color: #9CA3AF;}
 .faq p { margin: 4px 0 14px;}
 .footer { text-align: center; margin-top: 48px;}
-.footer a { color: #F97316; font-size: 14px;}
+.footer a { color: #0078FF; font-size: 14px;}
 </style>
 </head>
 <body>
@@ -83,7 +83,9 @@ a.btn { display: block; margin: 12px auto; max-width: 320px; padding: 14px 20px;
 <h2>Troubleshooting</h2>
 <div class="faq">
 <h3>On Android, the connection doesn’t start right away</h3>
-<p>After the app hands over the password, the device itself decides whether to connect, and it can take a few minutes. If you want to use it right away, tap the network under Settings → Wi-Fi (no password entry needed). Also check that “Auto-connect” is on for that network.</p>
+<p>On Android 11 and later, a system save dialog appears when you connect. Once you approve it, the Wi-Fi is saved on your device and usually connects automatically within a few seconds. If it doesn’t switch automatically — for example when you are already connected to another Wi-Fi — tap the network from the “Open Wi-Fi settings” button in the app’s guidance (no password entry needed).</p>
+<h3>What happens to connected Wi-Fi networks if I delete the app? (Android)</h3>
+<p>Wi-Fi networks saved through the save dialog remain on your device even if you delete the app. Networks connected with the older method (including Android 10) are removed together with the app. For networks you care about, disconnect once and reconnect through the app so they become saved networks.</p>
 <h3>I can’t scan the QR code with the camera (Android)</h3>
 <p>On some models, the standard camera doesn’t support Wi-Fi connections. Please scan it with the QR scanner under Settings → Wi-Fi.</p>
 <h3>Letters are missing when I shoot a photo in landscape</h3>

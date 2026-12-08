@@ -26,21 +26,21 @@ body { margin: 0; font-family: -apple-system, "Hiragino Sans", "Noto Sans JP", s
 h1 { font-size: 24px; margin: 0 0 8px; text-align: center;}
 p.lead { font-size: 15px; line-height: 1.7; color: #4B5563; margin: 0 0 8px; text-align: center;}
 .langs { text-align: center; font-size: 13px; line-height: 2; margin: 0 0 24px;}
-.langs a { color: #F97316; text-decoration: none; margin: 0 4px;}
+.langs a { color: #0078FF; text-decoration: none; margin: 0 4px;}
 .langs strong { margin: 0 4px;}
-h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 2px solid #F97316;}
+h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 2px solid #0078FF;}
 h3 { font-size: 16px; margin: 20px 0 6px;}
 p, li { font-size: 15px; line-height: 1.8; color: #374151;}
 ol, ul { padding-left: 22px; margin: 8px 0;}
 .video-wrap { width: 100%; max-width: 320px; margin: 12px auto; aspect-ratio: 9 / 16;}
 .video-wrap iframe { width: 100%; height: 100%; border: 0; border-radius: 12px; display: block;}
-a.btn { display: block; margin: 12px auto; max-width: 320px; padding: 14px 20px; border-radius: 12px; background: #F97316; color: #fff; font-size: 16px; font-weight: 700; text-decoration: none; text-align: center;}
+a.btn { display: block; margin: 12px auto; max-width: 320px; padding: 14px 20px; border-radius: 12px; background: #0078FF; color: #fff; font-size: 16px; font-weight: 700; text-decoration: none; text-align: center;}
 .btn-disabled { display: block; margin: 12px auto; max-width: 320px; padding: 14px 20px; border-radius: 12px; background: #E5E7EB; color: #6B7280; font-size: 16px; font-weight: 700; text-align: center;}
 .makers { font-size: 14px; line-height: 2;}
 .note { font-size: 13px; color: #9CA3AF;}
 .faq p { margin: 4px 0 14px;}
 .footer { text-align: center; margin-top: 48px;}
-.footer a { color: #F97316; font-size: 14px;}
+.footer a { color: #0078FF; font-size: 14px;}
 </style>
 </head>
 <body>
@@ -83,7 +83,9 @@ a.btn { display: block; margin: 12px auto; max-width: 320px; padding: 14px 20px;
 <h2>遇到问题时</h2>
 <div class="faq">
 <h3>Android 上连接迟迟不开始</h3>
-<p>应用把密码交给系统后，是否真正连接由设备决定，有时需要几分钟。想马上使用时，请在“设置 → Wi-Fi”中点按目标网络（无需输入密码）。也请确认该网络的“自动连接”已打开。</p>
+<p>在 Android 11 及更高版本上，连接时会显示系统的保存对话框。批准后，Wi-Fi 会保存在设备上，通常几秒内自动连接。如果没有自动切换（例如已连接其他 Wi-Fi），请通过应用提示中的「打开 Wi-Fi 设置」按钮点按该网络（无需输入密码）。</p>
+<h3>删除应用后，已连接的 Wi-Fi 会怎样？（Android）</h3>
+<p>通过保存对话框保存的 Wi-Fi，即使删除应用也会保留在设备上。而通过旧方式（包括 Android 10）连接的 Wi-Fi，会随应用一起被删除。重要的 Wi-Fi 建议先断开一次，再通过应用重新连接，使其成为已保存的网络。</p>
 <h3>相机扫不了二维码（Android）</h3>
 <p>部分机型的自带相机不支持 Wi-Fi 连接。请使用“设置 → Wi-Fi”中的二维码扫描功能读取。</p>
 <h3>横向拍摄的照片有文字缺失</h3>
