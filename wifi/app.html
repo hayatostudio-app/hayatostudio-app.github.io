@@ -333,23 +333,26 @@ details p{animation:rise .35s ease both}
     <h2 style="color:#fff">まずは使ってみてください</h2>
     <p>iPhone・Androidの両方で公開中です。</p>
     <p>ご意見・ご質問・不具合のご連絡は、こちらのフォームからどうぞ。</p>
-    <form class="contact-form" action="https://formspree.io/f/meakpyro" method="POST">
+    <form class="contact-form" action="https://ssgform.com/s/fJHicCsanWtP" method="POST" enctype="multipart/form-data">
       <label>お名前 <span class="opt">（任意）</span>
-        <input type="text" name="name" autocomplete="name" placeholder="例：山田 太郎">
+        <input type="text" name="お名前" autocomplete="name" placeholder="例：山田 太郎">
       </label>
       <label>メールアドレス
-        <input type="email" name="email" autocomplete="email" required placeholder="返信先のメールアドレス">
+        <input type="email" name="メールアドレス" autocomplete="email" required placeholder="返信先のメールアドレス">
       </label>
       <label>件名
-        <input type="text" name="subject" required placeholder="例：読み取れないWi-Fi案内について">
+        <input type="text" name="件名" required placeholder="例：読み取れないWi-Fi案内について">
       </label>
       <label>本文
-        <textarea name="message" required placeholder="ご意見・不具合の内容をお書きください。お使いの機種名やOS、アプリのバージョンがあると助かります。"></textarea>
+        <textarea name="本文" required placeholder="ご意見・不具合の内容をお書きください。お使いの機種名やOS、アプリのバージョンがあると助かります。"></textarea>
       </label>
-      <div class="hp" aria-hidden="true"><label>この欄は入力しないでください<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+      <label>スクリーンショット <span class="opt">（任意・合計5MBまで）</span>
+        <input type="file" name="スクリーンショット[]" accept="image/*" multiple>
+      </label>
+      <div class="hp" aria-hidden="true"><label>この欄は入力しないでください<input type="text" name="wana" tabindex="-1" autocomplete="off"></label></div>
       <p class="form-error" role="alert"></p>
       <button type="submit">送信する</button>
-      <p class="form-note">送信いただいた内容は、お問い合わせへの対応のためにのみ使用します。Wi-Fiのパスワードなど、秘密の情報は書かないでください。スクリーンショットを送りたい場合は、返信メールに添付してください。個人情報の取り扱いは<a href="https://hayatostudio-app.github.io/wifi/privacy-policy.html">プライバシーポリシー</a>をご覧ください。</p>
+      <p class="form-note">送信いただいた内容は、お問い合わせへの対応のためにのみ使用します。Wi-Fiのパスワードなど、秘密の情報は書かないでください。スクリーンショット（5MBまで）も添付できます。個人情報の取り扱いは<a href="https://hayatostudio-app.github.io/wifi/privacy-policy.html">プライバシーポリシー</a>をご覧ください。</p>
     </form>
     <div class="store-btns">
       <a class="store-btn" href="https://apps.apple.com/jp/app/id6839215402"><small>App Storeで</small><strong>入手する</strong></a>
@@ -419,12 +422,17 @@ document.documentElement.classList.add('js');
       var btn=form.querySelector('button[type="submit"]');
       var err=form.querySelector('.form-error');
       if(btn.disabled)return;
+      var fileInput=form.querySelector('input[type="file"]');
+      if(fileInput&&fileInput.files){
+        var total=0;for(var i=0;i<fileInput.files.length;i++)total+=fileInput.files[i].size;
+        if(total>5*1024*1024){if(err){err.textContent='添付ファイルの合計が5MBを超えています。ファイルを小さくするか、枚数を減らしてください。';err.classList.add('show');}return;}
+      }
       btn.disabled=true;
       var label=btn.textContent;
       btn.textContent='送信中…';
       if(err){err.classList.remove('show');err.textContent='';}
       var req;
-      try{req=fetch(form.action,{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}});}
+      try{req=fetch(form.action,{method:'POST',body:new FormData(form),headers:{'X-Requested-With':'XMLHttpRequest'}});}
       catch(e){btn.disabled=false;btn.textContent=label;if(err){err.textContent='送信できませんでした。通信環境をご確認のうえ、もう一度お試しください。';err.classList.add('show');}return;}
       req
         .then(function(res){
@@ -434,7 +442,7 @@ document.documentElement.classList.add('js');
           done.setAttribute('role','status');
           done.innerHTML='<div class="done-mark" aria-hidden="true">\u2713</div>'
             +'<h3>送信ありがとうございました</h3>'
-            +'<p>内容を確認して、メールでお返事します。<br>スクリーンショットを送りたい場合は、返信メールに添付してください。</p>';
+            +'<p>内容を確認して、メールでお返事します。</p>';
           form.replaceWith(done);
           done.scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});
         })
