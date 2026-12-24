@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>カナトーク - 読んで伝わるカタカナ通訳</title>
+<meta name="description" content="翻訳できても、読めなければ言えない。カナトークは翻訳結果を現地で通じるカタカナ読みにして、自分の声で伝えられる通訳アプリ。英語・スペイン語・韓国語・中国語対応、10シーン60文の定型フレーズ、オフライン対応（事前ダウンロード）。">
+<style>
+:root{--navy:#0f172a;--shu:#ea580c;--cream:#fff7ed;--bg:#fafaf9;--ink:#1c1917;--sub:#57534e;--line:#e7e5e4;--green:#15803d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);line-height:1.75}
+img{max-width:100%}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}
+.label{color:var(--shu);font-weight:800;letter-spacing:.12em;font-size:13px}
+h2{font-size:30px;line-height:1.4;margin:8px 0 20px}
+h3{font-size:19px;margin-bottom:8px}
+p{color:var(--sub);margin-bottom:14px}
+.hero{background:var(--navy);color:#fff;padding:56px 0 64px;border-radius:0 0 36px 36px}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.brand img{width:52px;height:52px;border-radius:14px}
+.brand b{font-size:20px}
+.brand span{display:block;font-size:12px;color:#fdba74;font-weight:700}
+.hero h1{font-size:40px;line-height:1.35;margin-bottom:16px}
+.hero h1 em{color:#fb923c;font-style:normal}
+.hero p{color:#cbd5e1;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.chip{border:1px solid #334155;color:#e2e8f0;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700}
+.cta{display:inline-block;background:var(--shu);color:#fff;font-weight:900;padding:16px 32px;border-radius:16px;text-decoration:none;font-size:16px}
+.hero small{display:block;color:#94a3b8;margin-top:14px;font-size:12px}
+.phone{background:#fff;color:var(--ink);border-radius:32px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.phone .mocknote{font-size:11px;color:#a8a29e;text-align:right}
+.phone .en{color:var(--sub);font-size:14px}
+.phone .kana{font-size:34px;font-weight:900;line-height:1.5;margin:10px 0}
+.phone .kana b{color:var(--shu)}
+.badge{display:inline-block;background:var(--cream);color:var(--shu);font-weight:800;font-size:12px;border-radius:999px;padding:4px 12px}
+.tip{background:var(--cream);border-radius:16px;padding:14px;margin-top:14px;font-size:14px}
+.tip b{color:var(--shu)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px}
+.card .num{font-size:34px;font-weight:900;color:var(--shu)}
+.manjiro{display:grid;grid-template-columns:220px 1fr;gap:28px;align-items:center}
+.manjiro img{border-radius:24px;background:#fcf6f1}
+.quote{background:var(--cream);border-left:6px solid var(--shu);border-radius:0 20px 20px 0;padding:22px 26px;font-size:17px;color:var(--ink)}
+.scene-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.scene{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 10px;text-align:center;font-weight:800}
+.scene span{display:block;font-size:30px;margin-bottom:6px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:20px;overflow:hidden}
+th,td{padding:14px 16px;border-bottom:1px solid var(--line);text-align:left;font-size:15px}
+th{background:var(--navy);color:#fff}
+td b{color:var(--shu)}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 22px;margin-bottom:12px}
+.faq summary{font-weight:800;cursor:pointer}
+.faq p{margin-top:10px}
+.price{background:var(--navy);color:#fff;border-radius:32px;padding:40px;text-align:center}
+.price .big{font-size:44px;font-weight:900}
+.price p{color:#cbd5e1}
+form{background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px;display:grid;gap:14px}
+label{font-weight:700;font-size:14px}
+input,textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit}
+button{background:var(--shu);color:#fff;border:0;border-radius:14px;padding:16px;font-weight:900;font-size:16px;cursor:pointer}
+footer{padding:40px 0 60px;color:var(--sub);font-size:13px;text-align:center}
+@media(max-width:720px){table{display:block;overflow-x:auto}.hero .wrap,.grid2,.grid3,.manjiro{grid-template-columns:1fr}.scene-grid{grid-template-columns:repeat(3,1fr)}.hero h1{font-size:30px}h2{font-size:24px}section{padding:44px 0}}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="wrap">
+<div>
+<div class="brand"><img src="assets/icon.png" alt="カナトークのアイコン"><div><b>カナトーク</b><span>読んで伝わる、カタカナ通訳</span></div></div>
+<h1>翻訳できても、<br><em>読めなければ言えない。</em></h1>
+<p>カナトークは、翻訳結果を「現地で通じるカタカナ読み」にして表示する通訳アプリ。カタカナをそのまま読めば、自分の声で伝えられます。学習アプリではありません。今この瞬間に伝えるための道具です。</p>
+<div class="chips"><span class="chip">英語・スペイン語・韓国語・中国語</span><span class="chip">10シーン60文</span><span class="chip">オフライン対応*</span><span class="chip">買い切り800円</span><span class="chip">iPhone・Android</span></div>
+<a class="cta" href="#pricing">料金を見る</a>
+<small>* オフライン利用には事前の言語データダウンロードが必要です。カタカナ読みは伝わりやすくするための目安です。</small>
+</div>
+<div class="phone" aria-label="画面イメージ">
+<div class="mocknote">画面イメージ（モック）</div>
+<span class="badge">現地で通じるカタカナ読み</span>
+<p class="en" style="margin-top:12px">Water, please.</p>
+<div class="kana"><b>ワー</b>タ プリーズ</div>
+<p>ウォーターじゃなくワータ。最初のワーだけ強く言えば伝わりやすくなります。</p>
+<div class="tip"><b>マンジローの一言</b><br>最後の音は落として大丈夫。現地でもほぼ聞こえていません。</div>
+</div>
+</div>
+</header>
+
+<section><div class="wrap">
+<div class="label">01 · PROBLEM</div>
+<h2>海外で、言葉が出てこなかった経験はありませんか</h2>
+<div class="quote">開発者は大学生の時にアメリカへ留学し、その後も20か国以上を巡る世界旅行で、翻訳結果が読めず口に出せない場面を何度も経験しました。実体験に基づく内容と、ジョン万次郎が1859年に作ったカタカナ英語帳『英米対話捷径』——綴りではなく聞こえた音をカタカナに写した知恵を、現代の端末内技術で誰でも使える形にしたのがカナトークです。</div>
+<p style="margin-top:18px">翻訳アプリは文を作ってくれます。でも、見慣れない単語が並んだ画面を見て、その場で声に出すのは別の難しさです。機械に読み上げさせる方法もありますが、タクシーの中、電話口、両手が塞がっている時には、自分の声で言える方が早い場面がたくさんあります。</p>
+</div></section>
+
+<section style="background:#fff"><div class="wrap">
+<div class="label">02 · SOLUTION</div>
+<h2>使い方は、3ステップ</h2>
+<div class="grid3">
+<div class="card"><div class="num">1</div><h3>日本語で入れる</h3><p>話したいことを日本語で入力するか、マイクで話します。シーン定型から選ぶだけでも使えます。</p></div>
+<div class="card"><div class="num">2</div><h3>カタカナを読む</h3><p>翻訳結果と一緒に、大きなカタカナ読みを表示。朱色の字を強めに、「／」でひと息ついて読みます。</p></div>
+<div class="card"><div class="num">3</div><h3>自分の声で伝える</h3><p>そのまま声に出してください。発音を聞く・ゆっくり再生・相手に見せる全画面表示も用意しています。</p></div>
+</div>
+<p style="margin-top:18px">相手の返答は、聞き取りまたは入力で日本語訳を表示。返し候補もカタカナ付きで出るので、会話の往復が止まりにくくなります。</p>
+</div></section>
+
+<section><div class="wrap">
+<div class="label">03 · MANJIRO STYLE</div>
+<h2>マンジロー式——耳コピの4原則</h2>
+<div class="manjiro">
+<img src="assets/manjiro_itoman_point.png" alt="マスコットのマンジロー">
+<div>
+<p>1859年、ジョン万次郎は英語の綴りではなく、アメリカで聞いた音をカタカナに写しました。Good dayは「グーリ デイ」、waterは「ワータ」。カナトークのカタカナ読みは、その考え方を現代の旅行英語に置き換えたものです。結果画面では「マンジローの一言」が、その文に合った読み方のコツを伝えます。</p>
+</div>
+</div>
+<div class="grid2" style="margin-top:24px">
+<div class="card"><h3>1. 語尾は落としてOK</h3><p>nightは「ナイト」より「ナイ」に近く。最後の子音は現地でもほぼ聞こえていません。足しすぎない方が伝わりやすくなります。</p></div>
+<div class="card"><h3>2. tは弾く音</h3><p>waterは「ウォーター」ではなく「ワータ」。母音に挟まれたtは、日本語のラ行に近い弾く音になります。</p></div>
+<div class="card"><h3>3. 塊で読む</h3><p>Can I haveは「キャン アイ ハブ」と区切らず「キャナイ ハブ」。単語ごとではなく、聞こえる塊のまま読む方が伝わります。</p></div>
+<div class="card"><h3>4. 強い音だけ立てる</h3><p>reservationで強いのは「ベイ」の部分だけ。朱色の字を強く、あとは小さく流すのがコツです。</p></div>
+</div>
+</div></section>
+
+<section style="background:#fff"><div class="wrap">
+<div class="label">04 · SCENES</div>
+<h2>旅行の場面から選べる、10シーン60文</h2>
+<p>自由翻訳を打つ時間がない場面のために、頻出・緊急の60文を定型で用意しました。定型フレーズは無料で使えます。</p>
+<div class="scene-grid">
+<div class="scene"><span>🛂</span>入国審査</div><div class="scene"><span>🏨</span>ホテル</div><div class="scene"><span>🍽️</span>レストラン</div><div class="scene"><span>🚕</span>タクシー</div><div class="scene"><span>🚃</span>電車・バス</div>
+<div class="scene"><span>✈️</span>空港</div><div class="scene"><span>🧭</span>道を聞く</div><div class="scene"><span>🏥</span>病院・薬局</div><div class="scene"><span>🛍️</span>買い物</div><div class="scene"><span>⚠️</span>トラブル</div>
+</div>
+<p style="margin-top:18px">例えば入国審査では「観光で来ました」「滞在先の住所はこちらです」、空港では「預けた荷物が出てきません」。地図や切符、搭乗券を見せながら指差しで完結する文を中心に選んでいます。</p>
+</div></section>
+
+<section><div class="wrap">
+<div class="label">05 · LANGUAGES</div>
+<h2>4言語対応。限界も正直に書きます</h2>
+<table>
+<tr><th>言語</th><th>カタカナ読みの目安</th></tr>
+<tr><td><b>英語</b></td><td>発音辞書と手直しで、弱い音・連結・強勢まで調整。4言語で一番安定しています。</td></tr>
+<tr><td><b>スペイン語</b></td><td>母音が日本語に近く、綴りから音を読みやすい言語。自由な文でも概ね読めます。</td></tr>
+<tr><td><b>韓国語</b></td><td>定型フレーズは実用域。自由な文では音の変化を簡略化しているため、目安としてお使いください。</td></tr>
+<tr><td><b>中国語</b></td><td>声調（音の高低）で意味が変わるため、カタカナだけでは正確に表せません。定型と頻出語中心で、「相手に見せる文」との併用をおすすめします。</td></tr>
+</table>
+</div></section>
+
+<section style="background:#fff"><div class="wrap">
+<div class="label">06 · USE CASES</div>
+<h2>こんな場面で</h2>
+<div class="grid2">
+<div class="card"><h3>入国審査で聞かれた時</h3><p>目的や滞在日数を、定型から1タップで。緊張する場面ほど、打たずに言えることが効きます。</p></div>
+<div class="card"><h3>タクシーで行き先を伝える時</h3><p>住所を見せながら「この住所までお願いします」。支払い方法の確認も定型にあります。</p></div>
+<div class="card"><h3>レストランで注文する時</h3><p>「炭酸なしの水をください」など、現地で誤解されやすい注文を先回りして用意しています。</p></div>
+<div class="card"><h3>体調が悪い時</h3><p>「熱があります」「アレルギーがあります」「1日に何回飲みますか」。組み立てる余裕がない時ほど定型が効きます。</p></div>
+</div>
+<p style="margin-top:16px">医療・緊急時は、カタカナ読みだけに頼らず、相手に見せる文や周囲の人の助けも併用してください。</p>
+</div></section>
+
+<section><div class="wrap">
+<div class="label">07 · SECURITY</div>
+<h2>入力した文と音声は、外部に送りません</h2>
+<div class="grid3">
+<div class="card"><h3>翻訳は端末内処理</h3><p>事前に言語データをダウンロードしておけば、電波のない場所でも翻訳とカタカナ表示が使えます。</p></div>
+<div class="card"><h3>アカウント登録なし</h3><p>名前もメールアドレスも不要です。開いてすぐ使えます。</p></div>
+<div class="card"><h3>解析は同意した時だけ</h3><p>利用状況の解析は初期状態オフ。同意した場合も、入力文や音声は送信しません。</p></div>
+</div>
+<p style="margin-top:16px">音声入力は端末の音声認識を使います。オフラインで使えるかは機種によります。詳しくは<a href="privacy.html">プライバシーポリシー</a>をご覧ください。</p>
+</div></section>
+
+<section id="pricing" style="background:#fff"><div class="wrap">
+<div class="label">08 · PRICING</div>
+<h2>月額なし。買い切り800円</h2>
+<div class="price">
+<p>自由翻訳はまず10回まで無料。定型60文はずっと無料。</p>
+<div class="big">800円<span style="font-size:18px">（買い切り・予定）</span></div>
+<p>一度買えば無制限。トークン残量も、翌月繰り越しの心配もありません。言語追加も買い切りに含める方針です。</p>
+</div>
+<p style="margin-top:18px">サブスクリプション型の翻訳アプリは月額980円前後からが一般的です。年に1〜2回の旅行で使う道具に、毎月の支払いは重い。カナトークは、旅行の時だけ開く道具として買い切りにしました。</p>
+</div></section>
+
+<section class="faq"><div class="wrap">
+<div class="label">09 · FAQ</div>
+<h2>よくある質問</h2>
+<details><summary>本当にカタカナで伝わるの？</summary><p>カタカナ読みは、伝わりやすくするための目安です。綴り通りの読み方より現地の音に寄せ、強い音と息継ぎを示しています。短い文ほど伝わりやすくなります。伝わらない時は「相手に見せる」全画面表示や再生ボタンも使ってください。</p></details>
+<details><summary>オフラインで使える？</summary><p>事前に言語データをダウンロードしておけば、翻訳とカタカナ表示は電波なしで使えます。出発前にWi-Fiのある場所で準備してください。音声入力がオフラインで使えるかは機種によります。</p></details>
+<details><summary>対応言語と対応OSは？</summary><p>英語・スペイン語・韓国語・中国語（簡体字）に対応しています。iPhoneはiOS 18以降が必要です。Androidにも対応しています。</p></details>
+<details><summary>中国語のカタカナは正確？</summary><p>中国語は声調で意味が変わるため、カタカナだけでは正確に表せません。定型フレーズと頻出語を中心に用意し、自由な文では相手に見せる文との併用をおすすめしています。</p></details>
+<details><summary>無料でどこまで使える？</summary><p>定型60文と返答候補は無料です。自由翻訳は10回まで無料で、それ以降は800円の買い切りで無制限になります（価格は予定）。</p></details>
+<details><summary>サブスクリプションはある？</summary><p>ありません。買い切りのみです。解約手続きも不要です。</p></details>
+<details><summary>入力した文は送信される？</summary><p>翻訳は端末内で処理し、入力文や音声を外部に送りません。音声認識は端末の仕組みを使うため、機種によってはOS提供者の処理が入る場合があります。</p></details>
+<details><summary>学習機能はある？</summary><p>ありません。カナトークは覚えるためのアプリではなく、旅行のその瞬間に伝えるための道具です。</p></details>
+<details><summary>購入を復元したい</summary><p>設定タブの「購入を復元する」から、同じストアアカウントの購入を復元できます。</p></details>
+<details><summary>マンジローって何者？</summary><p>ジョン万次郎をモチーフにしたマスコットです。1859年に聞こえた音をカタカナに写した知恵を、現代の旅行に置き換えたのがカナトークです。</p></details>
+</div></section>
+
+<section style="background:#fff"><div class="wrap">
+<div class="label">10 · CONTACT</div>
+<h2>お問い合わせ</h2>
+<p>不具合の報告やご意見をお待ちしています。スクリーンショット（1枚、5MBまで）も添付できます。</p>
+<form method="post" action="#" enctype="multipart/form-data">
+<label>お名前（任意）<input type="text" name="お名前"></label>
+<label>メールアドレス（必須）<input type="email" name="メールアドレス" required></label>
+<label>件名<input type="text" name="件名"></label>
+<label>本文<textarea name="本文" rows="6" required></textarea></label>
+<label>スクリーンショット（任意）<input type="file" name="スクリーンショット" accept="image/*"></label>
+<input type="text" name="wana" style="display:none" tabindex="-1" autocomplete="off">
+<button type="submit">送信する</button>
+<small>送信いただいた内容は、お問い合わせへの対応のためにのみ使用します。秘密の情報は書かないでください。個人情報の取り扱いは<a href="privacy.html">プライバシーポリシー</a>をご覧ください。</small>
+</form>
+</div></section>
+
+<footer><div class="wrap">
+<p>カナトーク - 読んで伝わるカタカナ通訳<br>Hayato Studio</p>
+<p>Android版の翻訳には Google ML Kit（Powered by Google Translate）を利用しています。</p>
+<p><a href="privacy.html">プライバシーポリシー</a></p>
+</div></footer>
+</body>
+</html>
