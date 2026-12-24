@@ -109,6 +109,17 @@ details p{margin:12px 0 2px;font-size:.95rem;color:#2c4258}
 .contact-form button:hover{background:var(--blue-dark);transform:translateY(-2px)}
 .contact-form button:active{transform:scale(.98)}
 .contact-form .form-note{font-size:.85rem;color:var(--muted);margin:12px 0 0}
+.contact-form a{color:var(--blue);text-decoration:underline;text-underline-offset:2px}
+.contact-form a:hover{color:var(--blue-dark)}
+.contact-form a:focus-visible{outline:2px solid var(--sky);outline-offset:2px;border-radius:2px}
+.contact-form button:disabled{opacity:.65;cursor:wait;transform:none}
+.contact-form .form-error{display:none;background:#fdecec;color:#8a1f1f;border:1px solid #f3c2c2;border-radius:10px;padding:12px 14px;font-size:.9rem;margin:0 0 16px}
+.contact-form .form-error.show{display:block}
+.form-done{max-width:640px;margin:24px auto 0;background:#fff;color:var(--ink);border-radius:18px;padding:36px 28px;box-shadow:0 14px 34px rgba(8,58,107,.24);text-align:center}
+.form-done .done-mark{width:64px;height:64px;margin:0 auto 16px;border-radius:50%;background:linear-gradient(135deg,var(--sky),var(--blue));color:#fff;font-size:2rem;font-weight:800;line-height:64px}
+.form-done h3{color:var(--blue-dark);font-size:1.25rem;margin-bottom:10px}
+.form-done p{color:var(--muted);margin:0}
+.form-done a{color:var(--blue);text-decoration:underline;text-underline-offset:2px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 footer{background:var(--blue-dark);color:#d8ecfb;padding:44px 0 calc(130px + env(safe-area-inset-bottom));text-align:center}
 footer .store-btns{justify-content:center;margin:20px 0 26px}
@@ -336,8 +347,9 @@ details p{animation:rise .35s ease both}
         <textarea name="message" required placeholder="ご意見・不具合の内容をお書きください。お使いの機種名やOS、アプリのバージョンがあると助かります。"></textarea>
       </label>
       <div class="hp" aria-hidden="true"><label>この欄は入力しないでください<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+      <p class="form-error" role="alert"></p>
       <button type="submit">送信する</button>
-      <p class="form-note">送信いただいた内容は、お問い合わせへの対応のためにのみ使用します。Wi-Fiのパスワードなど、秘密の情報は書かないでください。個人情報の取り扱いは<a href="https://hayatostudio-app.github.io/wifi/privacy-policy.html">プライバシーポリシー</a>をご覧ください。</p>
+      <p class="form-note">送信いただいた内容は、お問い合わせへの対応のためにのみ使用します。Wi-Fiのパスワードなど、秘密の情報は書かないでください。スクリーンショットを送りたい場合は、返信メールに添付してください。個人情報の取り扱いは<a href="https://hayatostudio-app.github.io/wifi/privacy-policy.html">プライバシーポリシー</a>をご覧ください。</p>
     </form>
     <div class="store-btns">
       <a class="store-btn" href="https://apps.apple.com/jp/app/id6839215402"><small>App Storeで</small><strong>入手する</strong></a>
@@ -399,6 +411,43 @@ document.documentElement.classList.add('js');
   window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(update);}},{passive:true});
   window.addEventListener('resize',update);
   update();
+  // contact form: AJAX submit, complete inside LP
+  var form=document.querySelector('.contact-form');
+  if(form&&window.fetch&&window.FormData){
+    form.addEventListener('submit',function(ev){
+      ev.preventDefault();
+      var btn=form.querySelector('button[type="submit"]');
+      var err=form.querySelector('.form-error');
+      if(btn.disabled)return;
+      btn.disabled=true;
+      var label=btn.textContent;
+      btn.textContent='送信中…';
+      if(err){err.classList.remove('show');err.textContent='';}
+      var req;
+      try{req=fetch(form.action,{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}});}
+      catch(e){btn.disabled=false;btn.textContent=label;if(err){err.textContent='送信できませんでした。通信環境をご確認のうえ、もう一度お試しください。';err.classList.add('show');}return;}
+      req
+        .then(function(res){
+          if(!res.ok)throw new Error('submit failed');
+          var done=document.createElement('div');
+          done.className='form-done';
+          done.setAttribute('role','status');
+          done.innerHTML='<div class="done-mark" aria-hidden="true">\u2713</div>'
+            +'<h3>送信ありがとうございました</h3>'
+            +'<p>内容を確認して、メールでお返事します。<br>スクリーンショットを送りたい場合は、返信メールに添付してください。</p>';
+          form.replaceWith(done);
+          done.scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});
+        })
+        .catch(function(){
+          btn.disabled=false;
+          btn.textContent=label;
+          if(err){
+            err.textContent='送信できませんでした。通信環境をご確認のうえ、もう一度お試しください。';
+            err.classList.add('show');
+          }
+        });
+    });
+  }
 })();
 </script>
 </body>
