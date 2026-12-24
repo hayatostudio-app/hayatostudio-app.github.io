@@ -17,7 +17,7 @@ img{max-width:100%;height:auto;display:block}
 a{color:var(--blue)}
 .wrap{max-width:960px;margin:0 auto;padding:0 20px}
 section{padding:64px 0}
-.label{font-size:.8rem;font-weight:700;letter-spacing:.18em;color:var(--blue);text-transform:uppercase}
+.label{font-size:.85rem;font-weight:700;letter-spacing:.08em;color:var(--blue);text-transform:uppercase}
 h2{font-size:clamp(1.45rem,4.5vw,2rem);line-height:1.4;margin:8px 0 20px;color:var(--blue-dark)}
 p{margin-bottom:1em}
 .note{font-size:.88rem;color:var(--muted)}
@@ -156,8 +156,8 @@ summary{transition:color .2s}
 details[open]{border-color:#a9d4f2;box-shadow:0 8px 22px rgba(11,111,214,.10)}
 details p{animation:rise .35s ease both}
 .label{display:inline-block}
-.js .reveal .label{letter-spacing:.34em;transition:letter-spacing .8s ease}
-.js .reveal.in .label{letter-spacing:.18em}
+.js .reveal .label{letter-spacing:.2em;transition:letter-spacing .8s ease}
+.js .reveal.in .label{letter-spacing:.08em}
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
  *,*::before,*::after{animation:none!important;transition:none!important}
@@ -198,12 +198,12 @@ details p{animation:rise .35s ease both}
 
 <section>
   <div class="wrap">
-    <p class="label">Problem · 01</p>
+    <p class="label">困りごと · 01</p>
     <h2>レストランのテーブルで、パスワードを打ち間違えて、全部打ち直し。</h2>
     <div class="story">
       <p class="who">開発者メッセージ</p>
       <p>レストランに行った時、テーブルの上にWi-Fiのパスワードが書いてありました。意外と長くて、打つのがめんどくさい。案の定、途中で間違えて、全部打ち直しになりました。</p>
-      <p>Wi-Fiの案内は、たいてい紙やカードに文字で書いてあるだけ。QRコードがない案内も少なくありません。</p>
+      <p>注文用のQRコードはあるものの、Wi-Fiの案内は、カードや貼り紙に文字で書いてあるだけ。</p>
       <p>それなら、文字そのものを読んでしまえばいい。そう考えて作ったのがこのアプリです。</p>
       <p>もう一つ決めたのは、パスワードの扱いです。QRコードではなく「文字そのもの」を読むからこそ、読み取りも接続も端末の中だけで完結させ、外部に送りません。つなぐためのアプリが、パスワードを集める理由はないからです。</p>
     </div>
@@ -212,7 +212,7 @@ details p{animation:rise .35s ease both}
 
 <section class="alt">
   <div class="wrap">
-    <p class="label">Solution · 02</p>
+    <p class="label">解決策 · 02</p>
     <h2>撮って、確認して、つなぐだけ。</h2>
     <div class="cards">
       <div class="card"><span class="num">1</span><h3>撮る・選ぶ</h3><p>Wi-Fi案内の看板やカードをカメラで撮影。写真ライブラリから選ぶこともできます。</p></div>
@@ -229,7 +229,7 @@ details p{animation:rise .35s ease both}
 
 <section>
   <div class="wrap">
-    <p class="label">Use Cases · 03</p>
+    <p class="label">使う場面 · 03</p>
     <h2>QRコードがない案内でも、つながります。</h2>
     <ul class="cases">
       <li><strong>カフェ・レストラン</strong><span>レシートや卓上カードのWi-Fi案内をその場で読み取れます</span></li>
@@ -244,7 +244,7 @@ details p{animation:rise .35s ease both}
 
 <section class="alt">
   <div class="wrap">
-    <p class="label">Inside · 04</p>
+    <p class="label">中身 · 04</p>
     <h2>書き方がバラバラでも、読めるように。</h2>
     <p>Wi-Fi案内の書き方は場所ごとにバラバラです。斜めに撮れた写真、手書き風の文字、引用符で囲まれたSSIDやパスワード——実際に使われる表記に合わせて読み取りを調整し続けています。</p>
     <p>対応言語は11言語。旅行先でも使えます。</p>
@@ -256,7 +256,7 @@ details p{animation:rise .35s ease both}
 
 <section>
   <div class="wrap">
-    <p class="label">Security · 05</p>
+    <p class="label">安心 · 05</p>
     <h2>パスワードは、端末の中だけ。</h2>
     <ul class="tick">
       <li>読み取ったSSIDやパスワード、撮影した写真が外部に送信されることはありません</li>
@@ -268,7 +268,7 @@ details p{animation:rise .35s ease both}
 
 <section class="alt">
   <div class="wrap">
-    <p class="label">Pricing · 06</p>
+    <p class="label">料金 · 06</p>
     <h2>まず無料で。気に入ったら買い切り。</h2>
     <div class="price-grid">
       <div class="price hot">
@@ -288,7 +288,7 @@ details p{animation:rise .35s ease both}
 
 <section>
   <div class="wrap">
-    <p class="label">FAQ · 07</p>
+    <p class="label">よくある質問 · 07</p>
     <h2>気になること、先に答えます。</h2>
     <details><summary>どんなWi-Fi案内に対応していますか？</summary>
       <p>看板・カード・ルーターラベルなど、SSIDとパスワードが文字で書かれた案内に対応しています。斜めに撮れた写真や手書き風の表記も読み取れますが、文字が極端に小さい・かすれている場合は読み取れないことがあります。その場合は手入力に切り替えられますし、読み取り結果が少し違っていた場合も、その場で微調整できます。</p></details>
@@ -318,7 +318,7 @@ details p{animation:rise .35s ease both}
 
 <footer>
   <div class="wrap">
-    <p class="label" style="color:#8fd8f7">Contact · 08</p>
+    <p class="label" style="color:#8fd8f7">お問い合わせ · 08</p>
     <h2 style="color:#fff">まずは使ってみてください</h2>
     <p>iPhone・Androidの両方で公開中です。</p>
     <!-- 問い合わせフォーム: Formspree接続後に hidden を外して表示する。接続時は action を Formspree のエンドポイント（https://formspree.io/f/xxxx）へ差し替える -->
