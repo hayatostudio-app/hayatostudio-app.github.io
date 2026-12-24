@@ -346,13 +346,13 @@ details p{animation:rise .35s ease both}
       <label>本文
         <textarea name="本文" required placeholder="ご意見・不具合の内容をお書きください。お使いの機種名やOS、アプリのバージョンがあると助かります。"></textarea>
       </label>
-      <label>スクリーンショット <span class="opt">（任意・合計5MBまで）</span>
-        <input type="file" name="スクリーンショット[]" accept="image/*" multiple>
+      <label>スクリーンショット <span class="opt">（任意・1枚、5MBまで）</span>
+        <input type="file" name="スクリーンショット" accept="image/*">
       </label>
       <div class="hp" aria-hidden="true"><label>この欄は入力しないでください<input type="text" name="wana" tabindex="-1" autocomplete="off"></label></div>
       <p class="form-error" role="alert"></p>
       <button type="submit">送信する</button>
-      <p class="form-note">送信いただいた内容は、お問い合わせへの対応のためにのみ使用します。Wi-Fiのパスワードなど、秘密の情報は書かないでください。スクリーンショット（5MBまで）も添付できます。個人情報の取り扱いは<a href="https://hayatostudio-app.github.io/wifi/privacy-policy.html">プライバシーポリシー</a>をご覧ください。</p>
+      <p class="form-note">送信いただいた内容は、お問い合わせへの対応のためにのみ使用します。Wi-Fiのパスワードなど、秘密の情報は書かないでください。スクリーンショット（1枚、5MBまで）も添付できます。個人情報の取り扱いは<a href="https://hayatostudio-app.github.io/wifi/privacy-policy.html">プライバシーポリシー</a>をご覧ください。</p>
     </form>
     <div class="store-btns">
       <a class="store-btn" href="https://apps.apple.com/jp/app/id6839215402"><small>App Storeで</small><strong>入手する</strong></a>
@@ -425,7 +425,7 @@ document.documentElement.classList.add('js');
       var fileInput=form.querySelector('input[type="file"]');
       if(fileInput&&fileInput.files){
         var total=0;for(var i=0;i<fileInput.files.length;i++)total+=fileInput.files[i].size;
-        if(total>5*1024*1024){if(err){err.textContent='添付ファイルの合計が5MBを超えています。ファイルを小さくするか、枚数を減らしてください。';err.classList.add('show');}return;}
+        if(total>5*1024*1024){if(err){err.textContent='添付ファイルが5MBを超えています。ファイルを小さくしてください。';err.classList.add('show');}return;}
       }
       btn.disabled=true;
       var label=btn.textContent;
